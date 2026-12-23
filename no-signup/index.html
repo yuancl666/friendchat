@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Friendchat — 匿名随机匹配，消息阅后即焚。">
+  <meta name="theme-color" content="#10131a">
+  <title>Friendchat</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Friendchat 首页">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>Friendchat</span>
+    </a>
+    <div class="topbar-right">
+      <div class="presence" aria-live="polite">
+        <span class="presence-dot" aria-hidden="true"></span>
+        <span id="onlineCount">在线总人数 1 人</span>
+      </div>
+      <button id="friendsButton" class="passport-btn" type="button">好友</button>
+      <button id="passportButton" class="passport-btn" type="button">护照</button>
+      <label class="sr-only" id="languageLabel" for="languageSelect">语言</label>
+      <select id="languageSelect" class="language-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="fr">Français</option>
+        <option value="ja">日本語</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="landingView" class="landing card">
+      <h1 id="heroTitle">遇见一个陌生人<br>像朋友一样聊天</h1>
+      <p class="lede" id="lede">无需注册  随机匹配  阅后即焚</p>
+
+      <label class="consent">
+        <input id="adultConsent" type="checkbox">
+        <span id="consentText">我已满 18 岁，同意不发送违法或骚扰内容。</span>
+      </label>
+      <button id="startButton" class="primary" type="button" disabled>开始随机匹配</button>
+      <p class="fineprint" id="fineprint">请勿透露姓名、住址、电话、密码或财务信息。截图无法阻止。</p>
+    </section>
+
+    <section id="waitingView" class="waiting card" hidden aria-live="polite">
+      <div class="radar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2 id="waitingTitle">正在寻找陌生人…</h2>
+      <p id="waitingText">保持页面打开，匹配成功后会自动进入聊天。</p>
+      <button id="cancelButton" class="secondary" type="button">取消匹配</button>
+    </section>
+
+    <section id="chatView" class="chat card workspace" hidden>
+      <nav class="rail" aria-label="Chat switch">
+        <button id="railStranger" class="rail-btn on" type="button">陌生人</button>
+        <button id="railFriends" class="rail-btn" type="button">好友</button>
+          <div id="railFriendList" class="rail-friend-list"></div>
+      </nav>
+      <div id="strangerPane" class="pane">
+      <div class="chat-head">
+        <button id="regionButton" class="region-btn" type="button">全球 ▾</button>
+        <div class="peer">
+          <span class="avatar" aria-hidden="true">?</span>
+          <div>
+            <strong id="peerTitle">匿名陌生人</strong>
+            <span id="chatStatus">已连接</span>
+          </div>
+        </div>
+        <button id="addFriendButton" class="add-friend-btn" type="button" hidden>加好友</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-label="聊天消息"></div>
+      <div id="typing" class="typing" hidden>对方正在输入…</div>
+
+      <form id="composer" class="composer">
+        <button id="skipButton" class="leave" type="button">跳过 (Esc)</button>
+        <label class="sr-only" id="inputLabel" for="messageInput">输入消息</label>
+        <textarea id="messageInput" rows="1" maxlength="1000" placeholder="输入消息，Enter 发送" autocomplete="off"></textarea>
+        <button id="sendButton" class="send" type="submit">发送</button>
+      </form>
+      </div>
+      <div id="friendPane" class="pane friend-pane" hidden>
+        <div id="friendChatCol" class="friend-chat-col" hidden>
+          <div class="chat-head">
+            <button id="friendBack" class="region-btn" type="button">‹</button>
+            <div class="peer"><span id="friendAvatar" class="avatar" aria-hidden="true">?</span>
+              <div><strong id="friendTitle"></strong><span id="friendStatus"></span></div>
+            </div>
+            <button id="friendMenuBtn" class="region-btn" type="button">⋯</button>
+          </div>
+          <div id="friendMenu" class="friend-menu" hidden>
+            <button id="friendRename" type="button"></button>
+            <button id="friendRemove" type="button"></button>
+            <button id="friendClear" type="button"></button>
+          </div>
+          <div id="removeConfirm" class="remove-confirm" hidden>
+            <p id="removeConfirmText"></p>
+            <div class="remove-confirm-btns">
+              <button id="removeConfirmYes" type="button"></button>
+              <button id="removeConfirmNo" type="button"></button>
+            </div>
+          </div>
+          <div id="friendMessages" class="messages" aria-live="polite"></div>
+          <form id="friendComposer" class="composer">
+            <textarea id="friendInput" rows="1" maxlength="1000" autocomplete="off"></textarea>
+            <button id="friendSend" class="send" type="submit">发送</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="endedView" class="waiting card" hidden aria-live="polite">
+      <div class="ended-mark" aria-hidden="true">✓</div>
+      <h2 id="endedTitle">聊天已结束</h2>
+      <p id="endedText">这段对话已从当前页面清除。</p>
+      <button id="againButton" class="primary" type="button">再匹配一位</button>
+      <button id="homeButton" class="secondary" type="button">返回首页</button>
+    </section>
+  </main>
+
+
+  <div id="passportOverlay" class="passport-overlay" hidden>
+    <div class="passport-panel" role="dialog" aria-modal="true" aria-labelledby="passportTitle">
+      <div class="passport-head">
+        <h2 id="passportTitle">护照</h2>
+        <button id="passportClose" class="passport-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="passport-rule" id="passportRule"></p>
+      <div id="passportBody"></div>
+      <p class="passport-foot" id="passportSaved"></p>
+    </div>
+  </div>
+
+  <div id="regionOverlay" class="passport-overlay" hidden>
+    <div class="passport-panel region-panel" role="dialog" aria-modal="true" aria-labelledby="regionTitle">
+      <div class="passport-head">
+        <h2 id="regionTitle">地区</h2>
+        <button id="regionClose" class="passport-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="passport-rule" id="regionRule"></p>
+      <div id="regionBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
