@@ -1,12 +1,12 @@
 // Friendchat 上线校验：固定链接必须 302 到 /chat、Content-Type 为 text/html，
 // 且线上 /chat 内容与本地 dist/chat.html 逐字节一致（SHA-256 比对）
-// 用法：node scripts/verify.mjs
+// 用法：node scripts/verify.mjs [站点域名]（缺省校验 maintainer 的线上站）
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const base = "https://friendchat-app.pages.dev";
+const base = (process.argv[2] || "https://friendchat-app.pages.dev").replace(/\/$/, "");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 async function head(url) {

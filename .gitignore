@@ -1,3 +1,6 @@
 node_modules/
 dist/
 *.zip
+cloudflare/chat.html
+no-signup/app.js
+no-signup/friendchat.html

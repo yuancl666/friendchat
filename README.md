@@ -13,12 +13,17 @@ refresh/leave. Live demo: https://friendchat-app.pages.dev
 
 ## Develop
 ```bash
-npm install
-node scripts/build.mjs   # builds dist/ single-file site + deploy zip
+npm ci
+npm run build   # builds dist/ (chat.html + _headers + _redirects)
 ```
 Source of truth is `no-signup/` (`app.mjs`, `i18n.mjs`, `index.html`,
-`styles.css`). Deploy the built static site to any static host
-(e.g. Cloudflare Pages); see `docs/DEPLOYMENT.md`.
+`styles.css`). Deploy the `dist/` directory to a static host that honors
+`_redirects`/`_headers` (e.g. Cloudflare Pages or Netlify): `/` redirects to
+`/chat.html`. On a plain static host without redirect support, rename
+`dist/chat.html` to `index.html` and serve that instead. If a `zip` command
+is available the build also produces `cloudflare/friendchat-site-v3.zip` for
+dashboard upload; without it the build still succeeds. See
+`docs/DEPLOYMENT.md`.
 
 ## Architecture & privacy
 No backend: presence/matching via ephemeral Nostr events, friend messages

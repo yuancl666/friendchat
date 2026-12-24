@@ -1,6 +1,15 @@
 # 部署手册
 
-## 固定信息
+## 自行部署（克隆本仓库的人看这里）
+
+1. `npm ci && npm run build`，产物在 `dist/`（`chat.html` + `_headers` + `_redirects`）
+2. 把 `dist/` 部署到支持 `_redirects`/`_headers` 的静态托管（如 Cloudflare Pages、Netlify），`/` 会 302 到 `/chat.html`
+3. 普通静态托管不支持跳转时，把 `dist/chat.html` 改名为 `index.html` 再部署
+4. 校验自己的站点：`node scripts/verify.mjs https://你的域名`（不带参数时校验的是 maintainer 的线上站）
+
+下面是 maintainer 自己线上站的发布流程，克隆者无需照做。
+
+## 固定信息（maintainer 线上站）
 
 - 线上链接：https://friendchat-app.pages.dev （长期有效，无有效期，永远更新此链接）
 - Cloudflare Pages 项目：`friendchat-app`（maintainer 自己的账号，控制台已登录其 Chrome）
