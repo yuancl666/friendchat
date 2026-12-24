@@ -7,7 +7,8 @@
 
 ## 权限移交边界（重要）
 - **开发/迭代权限**：通过 GitHub 仓库移交。新维护者 Fork 后提 PR，或由仓库所有者邀请为协作者。
-- **部署权限不移交 Cloudflare 账户**：线上站部署在所有者 Cloudflare Pages 项目 `friendchat-app`。新维护者不要索要 Cloudflare 账号/密码/token；代码合并后由所有者侧部署，或新维护者用自己的 Cloudflare 账户部署独立链接。
+- **Cloudflare 账号密码由所有者自行管理，永不移交**。线上站部署在所有者 Cloudflare Pages 项目 `friendchat-app`。
+- **部署权限移交方式**：所有者在 Cloudflare 后台创建 API Token，权限仅 `Cloudflare Pages: Edit`、仅限该账户，私下交给新维护者。新维护者用 `wrangler pages deploy` 或 Pages API 部署到同一项目；所有者可随时撤销 token 收回部署权。Token 不得写入仓库、聊天或公开渠道。
 - **不移交任何个人信息、账号密码、API token**。仓库已脱敏，提交前必须复查脱敏。
 
 ## 技术结构
